@@ -556,14 +556,6 @@ All content (questions, dares, prompts) is reviewed by a human before it is mark
 
 To be decided. Until a license file is added, all rights are reserved.
 
-## Contact
-
-- Maintainer: *your name*
-- LinkedIn: *your profile link*
-- Email: *your email*
-
----
-
 <div align="center">
 
 *Built with the belief that the best friendships start with an easy first conversation.*
