@@ -1,0 +1,873 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+/* ==========================================================================
+   get to know you: design tokens
+   Concept: "Around the Light". Night surfaces, warm light accents.
+   Dark is the default. A light override sits at the bottom of this file.
+   ========================================================================== */
+
+@theme {
+    /* ---- Brand palette (raw colours, never changes between modes) ---- */
+    --color-night: #15122e;
+    --color-dusk: #2a2452;
+    --color-cream: #fff7ec;
+    --color-ember: #ff7a45;
+    --color-orchid: #9b6bff;
+    --color-lagoon: #2ec4b6;
+    --color-honey: #ffc857;
+    --color-berry: #c2477f;
+    --color-sky: #7cc8ff;
+    --color-alert: #e5484d;
+
+    /* ---- Depth scale (the warmth meter), cool to warm ---- */
+    --color-depth-1: #7cc8ff;
+    --color-depth-2: #ffc857;
+    --color-depth-3: #ff7a45;
+    --color-depth-4: #c2477f;
+
+    /* ---- Semantic colours (use these in components) ---- */
+    --color-background: #15122e;
+    --color-foreground: #fff7ec;
+    --color-card: #2a2452;
+    --color-surface: #2a2452;
+    --color-muted: #1e1a40;
+    --color-muted-foreground: rgba(255, 247, 236, 0.7);
+    --color-border: rgba(255, 247, 236, 0.1);
+
+    --color-primary: #ff7a45;
+    --color-primary-foreground: #15122e;
+    --color-accent: #9b6bff;
+    --color-accent-foreground: #15122e;
+    --color-success: #2ec4b6;
+    --color-warning: #ffc857;
+    --color-destructive: #e5484d;
+    --color-safe: #2ec4b6;
+    --color-helper: #9b6bff;
+
+    /* ---- Spacing (8-point grid) ---- */
+    --spacing-0: 0px;
+    --spacing-1: 4px;
+    --spacing-2: 8px;
+    --spacing-3: 12px;
+    --spacing-4: 16px;
+    --spacing-5: 20px;
+    --spacing-6: 24px;
+    --spacing-7: 28px;
+    --spacing-8: 32px;
+    --spacing-9: 36px;
+    --spacing-10: 40px;
+    --spacing-11: 44px;
+    --spacing-12: 48px;
+    --spacing-13: 52px;
+    --spacing-14: 56px;
+    --spacing-15: 60px;
+    --spacing-16: 64px;
+    --spacing-18: 72px;
+    --spacing-20: 80px;
+    --spacing-24: 96px;
+    --spacing-30: 120px;
+
+    /* ---- Radius (large and soft) ---- */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
+    --radius-3xl: 28px;
+    --radius-4xl: 32px;
+
+    /* ---- Type scale ---- */
+    --text-caption: 12px;
+    --text-caption--line-height: 16px;
+    --text-label: 14px;
+    --text-label--line-height: 18px;
+    --text-body: 17px;
+    --text-body--line-height: 24px;
+    --text-heading: 22px;
+    --text-heading--line-height: 28px;
+    --text-title: 28px;
+    --text-title--line-height: 34px;
+    --text-display: 34px;
+    --text-display--line-height: 40px;
+    --text-card: 32px;
+    --text-card--line-height: 40px;
+
+    /* ---- Fonts (names must match the keys loaded with expo-font) ---- */
+    --font-sans: sans-regular;
+    --font-sans-light: sans-light;
+    --font-sans-medium: sans-medium;
+    --font-sans-semibold: sans-semibold;
+    --font-sans-bold: sans-bold;
+    --font-display: display-bold;
+    --font-display-italic: display-italic;
+}
+
+@layer components {
+
+    /* ======================================================================
+       Navigation: bottom tabs (Talk, Chats, Play, You)
+       ====================================================================== */
+    .tabs-icon {
+        @apply size-12 items-center justify-center;
+    }
+
+    .tabs-pill {
+        @apply size-12 items-center justify-center rounded-full bg-transparent;
+    }
+
+    .tabs-active {
+        @apply bg-primary/20;
+    }
+
+    .tabs-glyph {
+        @apply size-6;
+    }
+
+    .tabs-label {
+        @apply text-caption font-sans-medium text-muted-foreground;
+    }
+
+    .tabs-label-active {
+        @apply text-primary;
+    }
+
+    /* ======================================================================
+       Screen scaffolding and text
+       ====================================================================== */
+    .screen {
+        @apply flex-1 bg-background;
+    }
+
+    .screen-scroll {
+        @apply flex-1;
+    }
+
+    .screen-content {
+        @apply grow px-6 pb-10 pt-8 gap-6;
+    }
+
+    .screen-title {
+        @apply text-title font-display text-foreground;
+    }
+
+    .screen-subtitle {
+        @apply mt-2 text-body font-sans text-muted-foreground;
+    }
+
+    .section-label {
+        @apply text-label font-sans-semibold uppercase tracking-[1px] text-muted-foreground;
+    }
+
+    .section-title {
+        @apply text-body font-sans-bold text-foreground;
+    }
+
+    .helper-text {
+        @apply text-label font-sans-medium text-muted-foreground;
+    }
+
+    /* ======================================================================
+       Buttons (one Ember primary action per screen)
+       ====================================================================== */
+    .btn-primary {
+        @apply h-14 items-center justify-center rounded-full bg-primary px-6;
+    }
+
+    .btn-primary-disabled {
+        @apply bg-primary/35;
+    }
+
+    .btn-primary-text {
+        @apply text-body font-sans-bold text-primary-foreground;
+    }
+
+    .btn-secondary {
+        @apply h-14 items-center justify-center rounded-full bg-surface px-6;
+    }
+
+    .btn-secondary-text {
+        @apply text-body font-sans-semibold text-foreground;
+    }
+
+    .btn-ghost {
+        @apply h-12 items-center justify-center rounded-full px-4;
+    }
+
+    .btn-ghost-text {
+        @apply text-label font-sans-semibold text-muted-foreground;
+    }
+
+    .btn-helper {
+        @apply h-10 flex-row items-center justify-center gap-2 rounded-full bg-accent px-4;
+    }
+
+    .btn-helper-text {
+        @apply text-label font-sans-bold text-accent-foreground;
+    }
+
+    .btn-danger {
+        @apply h-12 items-center justify-center rounded-full border border-destructive px-5;
+    }
+
+    .btn-danger-text {
+        @apply text-label font-sans-bold text-destructive;
+    }
+
+    /* ======================================================================
+       Chips, notes and pills
+       ====================================================================== */
+    .chip {
+        @apply h-10 items-center justify-center rounded-full bg-surface px-4;
+    }
+
+    .chip-active {
+        @apply border-2 border-primary;
+    }
+
+    .chip-text {
+        @apply text-label font-sans-semibold text-muted-foreground;
+    }
+
+    .chip-text-active {
+        @apply text-foreground;
+    }
+
+    .chip-row {
+        @apply flex-row flex-wrap gap-2;
+    }
+
+    .safe-note {
+        @apply flex-row items-center gap-2 rounded-2xl bg-safe/15 px-4 py-3;
+    }
+
+    .safe-note-text {
+        @apply flex-1 text-label font-sans-medium text-safe;
+    }
+
+    .helper-note {
+        @apply flex-row items-center gap-2 rounded-2xl bg-helper/15 px-4 py-3;
+    }
+
+    .helper-note-text {
+        @apply flex-1 text-label font-sans-medium text-helper;
+    }
+
+    /* ======================================================================
+       Cards and surfaces
+       ====================================================================== */
+    .card {
+        @apply rounded-3xl bg-card p-5;
+    }
+
+    .card-row {
+        @apply flex-row items-center gap-3;
+    }
+
+    .card-title {
+        @apply text-heading font-sans-bold text-foreground;
+    }
+
+    .card-meta {
+        @apply text-label font-sans-medium text-muted-foreground;
+    }
+
+    .list-head {
+        @apply my-5 flex-row items-center justify-between;
+    }
+
+    .list-title {
+        @apply text-heading font-sans-bold text-foreground;
+    }
+
+    .list-action {
+        @apply rounded-full border border-border px-4 py-1;
+    }
+
+    .list-action-text {
+        @apply text-label font-sans-semibold text-foreground;
+    }
+
+    .empty-state {
+        @apply items-center gap-3 py-10;
+    }
+
+    .empty-state-title {
+        @apply text-heading font-display text-foreground;
+    }
+
+    .empty-state-text {
+        @apply text-center text-body font-sans text-muted-foreground;
+    }
+
+    /* ======================================================================
+       Avatars (stylised characters, never photos)
+       ====================================================================== */
+    .avatar-sm {
+        @apply size-10 rounded-full bg-surface;
+    }
+
+    .avatar-md {
+        @apply size-14 rounded-full bg-surface;
+    }
+
+    .avatar-lg {
+        @apply size-20 rounded-full bg-surface;
+    }
+
+    .avatar-xl {
+        @apply size-30 rounded-full bg-surface;
+    }
+
+    .avatar-ring {
+        @apply rounded-full border-4 border-honey/40 p-1;
+    }
+
+    .avatar-pair {
+        @apply flex-row items-center justify-center -space-x-3;
+    }
+
+    /* ======================================================================
+       Inputs
+       ====================================================================== */
+    .input-field {
+        @apply gap-2;
+    }
+
+    .input-label {
+        @apply text-label font-sans-semibold text-foreground;
+    }
+
+    .input {
+        @apply rounded-2xl bg-surface px-4 py-4 text-body font-sans-medium text-foreground;
+    }
+
+    .input-focus {
+        @apply border-2 border-accent;
+    }
+
+    .input-error {
+        @apply border-2 border-destructive;
+    }
+
+    .input-error-text {
+        @apply text-caption font-sans-medium text-destructive;
+    }
+
+    .input-counter {
+        @apply text-label font-sans-medium text-muted-foreground;
+    }
+
+    .input-multiline {
+        @apply min-h-[160px] rounded-3xl bg-surface p-4 text-body font-sans-medium text-foreground;
+    }
+
+    .progress-track {
+        @apply h-1 w-full rounded-full bg-border;
+    }
+
+    .progress-fill {
+        @apply h-1 rounded-full bg-honey;
+    }
+
+    /* ======================================================================
+       Auth and signup
+       ====================================================================== */
+    .auth-safe-area {
+        @apply flex-1 bg-background;
+    }
+
+    .auth-screen {
+        @apply flex-1 bg-background;
+    }
+
+    .auth-content {
+        @apply grow px-6 pb-10 pt-8;
+    }
+
+    .auth-brand-block {
+        @apply mt-2 items-center;
+    }
+
+    .auth-logo-wrap {
+        @apply mb-7 flex-row items-center gap-3;
+    }
+
+    .auth-wordmark {
+        @apply text-heading font-display text-foreground;
+    }
+
+    .auth-title {
+        @apply text-title font-display text-foreground;
+    }
+
+    .auth-subtitle {
+        @apply mt-2 max-w-[320px] text-body font-sans text-muted-foreground;
+    }
+
+    .auth-form {
+        @apply mt-8 gap-4;
+    }
+
+    .auth-link-row {
+        @apply mt-5 flex-row items-center justify-center gap-1;
+    }
+
+    .auth-link-copy {
+        @apply text-label font-sans-medium text-muted-foreground;
+    }
+
+    .auth-link {
+        @apply text-label font-sans-bold text-primary;
+    }
+
+    .otp-row {
+        @apply flex-row justify-between gap-2;
+    }
+
+    .otp-box {
+        @apply h-16 flex-1 items-center justify-center rounded-2xl bg-surface;
+    }
+
+    .otp-box-active {
+        @apply border-2 border-primary;
+    }
+
+    .otp-digit {
+        @apply text-heading font-sans-bold text-foreground;
+    }
+
+    /* ======================================================================
+       Game Night: setup and comfort settings
+       ====================================================================== */
+    .gn-screen {
+        @apply flex-1 bg-background;
+    }
+
+    .gn-player-row {
+        @apply flex-row items-center gap-3 rounded-2xl bg-surface px-4 py-3;
+    }
+
+    .gn-count-grid {
+        @apply flex-row flex-wrap justify-center gap-3;
+    }
+
+    .gn-count-pill {
+        @apply size-16 items-center justify-center rounded-full bg-surface;
+    }
+
+    .gn-count-pill-active {
+        @apply bg-primary;
+    }
+
+    .gn-count-text {
+        @apply text-heading font-sans-bold text-foreground;
+    }
+
+    .gn-count-text-active {
+        @apply text-primary-foreground;
+    }
+
+    .curtain-screen {
+        @apply flex-1 items-center justify-center gap-6 bg-background px-8;
+    }
+
+    .curtain-title {
+        @apply text-center text-display font-display text-foreground;
+    }
+
+    .curtain-body {
+        @apply text-center text-body font-sans text-muted-foreground;
+    }
+
+    .depth-option {
+        @apply h-16 flex-row items-center gap-3 rounded-2xl bg-surface px-4;
+    }
+
+    .depth-option-active {
+        @apply border-2;
+    }
+
+    .depth-option-1 {
+        @apply border-depth-1;
+    }
+
+    .depth-option-2 {
+        @apply border-depth-2;
+    }
+
+    .depth-option-3 {
+        @apply border-depth-3;
+    }
+
+    .depth-option-4 {
+        @apply border-depth-4;
+    }
+
+    .depth-option-label {
+        @apply text-body font-sans-bold text-foreground;
+    }
+
+    .depth-option-hint {
+        @apply text-caption font-sans-medium text-muted-foreground;
+    }
+
+    .segmented {
+        @apply flex-row rounded-full bg-surface p-1;
+    }
+
+    .segmented-item {
+        @apply h-10 flex-1 items-center justify-center rounded-full;
+    }
+
+    .segmented-item-active {
+        @apply bg-primary;
+    }
+
+    .segmented-item-locked {
+        @apply opacity-40;
+    }
+
+    /* ======================================================================
+       Game Night: the table view (the hero screen)
+       ====================================================================== */
+    .gn-depth-badge {
+        @apply flex-row items-center gap-2 self-center rounded-full bg-surface px-4 py-2;
+    }
+
+    .gn-depth-badge-text {
+        @apply text-label font-sans-bold text-foreground;
+    }
+
+    .gn-player-name {
+        @apply text-center text-title font-display text-foreground;
+    }
+
+    .gn-spotlight {
+        @apply self-center rounded-full border-2 border-honey px-6 py-2;
+    }
+
+    .gn-type-tag {
+        @apply self-center rounded-full px-4 py-1;
+    }
+
+    .gn-type-truth {
+        @apply bg-accent;
+    }
+
+    .gn-type-dare {
+        @apply bg-primary;
+    }
+
+    .gn-type-text {
+        @apply text-label font-sans-bold uppercase tracking-[1px] text-night;
+    }
+
+    .gn-card {
+        @apply min-h-[320px] justify-center rounded-4xl border-2 bg-card p-8;
+    }
+
+    .gn-card-depth-1 {
+        @apply border-depth-1;
+    }
+
+    .gn-card-depth-2 {
+        @apply border-depth-2;
+    }
+
+    .gn-card-depth-3 {
+        @apply border-depth-3;
+    }
+
+    .gn-card-depth-4 {
+        @apply border-depth-4;
+    }
+
+    .gn-card-text {
+        @apply text-center text-card font-display text-foreground;
+    }
+
+    .gn-actions {
+        @apply flex-row items-center justify-center gap-3;
+    }
+
+    .gn-allowance-chip {
+        @apply h-12 items-center justify-center rounded-full bg-surface px-5;
+    }
+
+    .gn-allowance-chip-empty {
+        @apply opacity-40;
+    }
+
+    .gn-allowance-text {
+        @apply text-label font-sans-semibold text-foreground;
+    }
+
+    .gn-vote-stack {
+        @apply w-full gap-3;
+    }
+
+    /* ======================================================================
+       Game Night: recap blocks (made to be screenshotted)
+       ====================================================================== */
+    .recap-block {
+        @apply min-h-[120px] justify-center rounded-3xl p-6;
+    }
+
+    .recap-block-honey {
+        @apply bg-honey;
+    }
+
+    .recap-block-orchid {
+        @apply bg-orchid;
+    }
+
+    .recap-block-lagoon {
+        @apply bg-lagoon;
+    }
+
+    .recap-block-ember {
+        @apply bg-ember;
+    }
+
+    .recap-title {
+        @apply text-title font-display text-night;
+    }
+
+    .recap-text {
+        @apply text-body font-sans-semibold text-night;
+    }
+
+    /* ======================================================================
+       Talk: requests
+       ====================================================================== */
+    .request-card {
+        @apply gap-3 rounded-3xl bg-card p-5;
+    }
+
+    .request-head {
+        @apply flex-row items-center gap-3;
+    }
+
+    .request-name {
+        @apply text-body font-sans-bold text-foreground;
+    }
+
+    .request-body {
+        @apply text-body font-sans text-foreground;
+    }
+
+    .request-composer {
+        @apply min-h-[160px] rounded-3xl bg-surface p-4;
+    }
+
+    .request-composer-focus {
+        @apply border-2 border-accent;
+    }
+
+    .suggestion-shelf {
+        @apply flex-row gap-2;
+    }
+
+    .raised-hand-row {
+        @apply flex-row items-center gap-3 rounded-2xl bg-surface p-4;
+    }
+
+    .fab {
+        @apply absolute bottom-6 right-6 h-14 flex-row items-center gap-2 rounded-full bg-primary px-6;
+    }
+
+    .fab-text {
+        @apply text-body font-sans-bold text-primary-foreground;
+    }
+
+    /* ======================================================================
+       Chat
+       ====================================================================== */
+    .chat-header {
+        @apply flex-row items-center justify-between px-6 py-3;
+    }
+
+    .chat-exit {
+        @apply h-10 items-center justify-center rounded-full bg-surface px-4;
+    }
+
+    .chat-exit-text {
+        @apply text-label font-sans-semibold text-muted-foreground;
+    }
+
+    .bubble-row {
+        @apply flex-row;
+    }
+
+    .bubble-row-mine {
+        @apply justify-end;
+    }
+
+    .bubble {
+        @apply max-w-[78%] rounded-3xl px-4 py-3;
+    }
+
+    .bubble-mine {
+        @apply rounded-br-lg bg-primary;
+    }
+
+    .bubble-theirs {
+        @apply rounded-bl-lg bg-surface;
+    }
+
+    .bubble-text-mine {
+        @apply text-body font-sans-medium text-primary-foreground;
+    }
+
+    .bubble-text-theirs {
+        @apply text-body font-sans-medium text-foreground;
+    }
+
+    .whisper-chip {
+        @apply mx-6 mb-2 flex-row items-center gap-3 rounded-2xl border border-helper bg-helper/15 px-4 py-3;
+    }
+
+    .whisper-text {
+        @apply flex-1 text-label font-sans-medium text-foreground;
+    }
+
+    .whisper-action {
+        @apply text-label font-sans-bold text-helper;
+    }
+
+    .chat-input-row {
+        @apply flex-row items-center gap-3 px-6 pb-6 pt-2;
+    }
+
+    .chat-input {
+        @apply h-12 flex-1 rounded-full bg-surface px-5 text-body font-sans-medium text-foreground;
+    }
+
+    .nudge-card {
+        @apply mx-6 flex-row items-center gap-3 rounded-2xl bg-safe/15 p-4;
+    }
+
+    .nudge-text {
+        @apply flex-1 text-label font-sans-medium text-safe;
+    }
+
+    .spark-button {
+        @apply size-16 items-center justify-center self-center rounded-full bg-honey;
+    }
+
+    /* ======================================================================
+       You tab: private profile
+       ====================================================================== */
+    .you-header {
+        @apply items-center gap-3;
+    }
+
+    .you-name {
+        @apply text-title font-display text-foreground;
+    }
+
+    .you-private-note {
+        @apply flex-row items-center gap-2;
+    }
+
+    .you-private-text {
+        @apply text-label font-sans-medium text-safe;
+    }
+
+    .flame-card {
+        @apply gap-3 rounded-3xl bg-card p-5;
+    }
+
+    .flame-dots {
+        @apply flex-row gap-2;
+    }
+
+    .flame-dot {
+        @apply size-3 rounded-full bg-border;
+    }
+
+    .flame-dot-lit {
+        @apply bg-honey;
+    }
+
+    .keepsake-row {
+        @apply flex-row gap-3;
+    }
+
+    .keepsake-tile {
+        @apply flex-1 items-center gap-2 rounded-2xl bg-card py-4;
+    }
+
+    .keepsake-label {
+        @apply text-label font-sans-semibold text-foreground;
+    }
+
+    .growth-bar {
+        @apply h-2 w-full rounded-full bg-border;
+    }
+
+    .growth-bar-fill {
+        @apply h-2 rounded-full bg-success;
+    }
+
+    .settings-row {
+        @apply h-14 flex-row items-center justify-between rounded-2xl bg-card px-5;
+    }
+
+    .settings-row-text {
+        @apply text-body font-sans-medium text-foreground;
+    }
+
+    /* ======================================================================
+       Modal and sheets
+       ====================================================================== */
+    .modal-overlay {
+        @apply flex-1 bg-black/60;
+    }
+
+    .modal-container {
+        @apply mt-auto max-h-[85%] rounded-t-4xl bg-card;
+    }
+
+    .modal-header {
+        @apply flex-row items-center justify-between border-b border-border px-6 py-4;
+    }
+
+    .modal-title {
+        @apply text-heading font-display text-foreground;
+    }
+
+    .modal-close {
+        @apply size-10 items-center justify-center rounded-full bg-muted;
+    }
+
+    .modal-close-text {
+        @apply text-heading font-sans-bold text-foreground;
+    }
+
+    .modal-body {
+        @apply gap-5 p-6;
+    }
+}
+
+/* ==========================================================================
+   Light mode override (verify against your NativeWind version).
+   The semantic tokens flip. Brand colours and the depth scale stay the same.
+   ========================================================================== */
+@media (prefers-color-scheme: light) {
+    :root {
+        --color-background: #fff7ec;
+        --color-foreground: #15122e;
+        --color-card: #ffffff;
+        --color-surface: #f3eadb;
+        --color-muted: #efe4d2;
+        --color-muted-foreground: rgba(21, 18, 46, 0.65);
+        --color-border: rgba(21, 18, 46, 0.12);
+        --color-safe: #0f8f84;
+        --color-helper: #6a3fe0;
+    }
+}
