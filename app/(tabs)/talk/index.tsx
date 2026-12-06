@@ -5,9 +5,10 @@ import "@/global.css";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { components, fonts, fontSize } from "@/constant/theme";
-import { router } from "expo-router";
+import { useRouter } from "expo-router";
 
 const StartATalk = () => {
+     const router = useRouter();
     return (
         <SafeAreaView style={{ flex: 1 }} className="bg-background">
             <ScrollView contentContainerClassName="pb-32">
@@ -34,7 +35,7 @@ const StartATalk = () => {
                     />
                 </View>
                 <Pressable
-                    onPress={() => router.push("/talk")}
+                    onPress={() => router.push("/talk/request")}
                     className="mr-5 mt-5 flex-row items-center justify-center gap-2 self-end rounded-full bg-primary px-6 active:opacity-85"
                     style={{ height: components.button.height }}
                 >

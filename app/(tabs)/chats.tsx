@@ -3,7 +3,6 @@ import ChatThread, {
     SAMPLE_PARTNER_COLORS,
     SAMPLE_YOU_COLORS,
 } from "@/component/ChatThread";
-import { components } from "@/constant/theme";
 import { router } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
@@ -19,7 +18,7 @@ export default function Chats() {
     return (
         <View
             className="flex-1 bg-background"
-            style={{ paddingBottom: components.tabBar.height + insets.bottom }}
+            style={{ paddingBottom: insets.bottom }}
         >
             <ChatThread
                 messages={messages}
@@ -37,7 +36,7 @@ export default function Chats() {
                 }
                 onWhisperDismiss={() => setWhisper(null)}
                 onBack={() => router.back()}
-                onStepAway={() => {}}
+                onStepAway={() => router.push("/talk/enjoy")}
             />
         </View>
     );

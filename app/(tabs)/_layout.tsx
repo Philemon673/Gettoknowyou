@@ -1,5 +1,6 @@
 import { tabs } from "@/constant/data";
 import { colors, components, fontSize, glow } from "@/constant/theme";
+import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
 import { Tabs } from "expo-router";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -99,43 +100,54 @@ const TabIcon = ({ name, focused }: TabIconProps) => {
 
 const TabLayout = () => {
     const insets = useSafeAreaInsets();
+    const baseTabBarStyle = {
+        position: "absolute" as const,
+        bottom: 0,
+        left: 0,
+        right: 0,
+        height: tabBar.height + insets.bottom,
+        paddingBottom: insets.bottom,
+        borderTopLeftRadius: tabBar.radius,
+        borderTopRightRadius: tabBar.radius,
+        borderBottomLeftRadius: 0,
+        borderBottomRightRadius: 0,
+        backgroundColor: colors.card,
+        borderTopWidth: 0,
+        elevation: 0,
+    };
 
     return (
         <Tabs
-            screenOptions={{
-                headerShown: false,
-                tabBarActiveTintColor: colors.primary,
-                tabBarInactiveTintColor: tabBar.inactiveColor,
-                tabBarStyle: {
-                    position: "absolute",
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    height: tabBar.height + insets.bottom,
-                    paddingBottom: insets.bottom,
-                    borderTopLeftRadius: tabBar.radius,
-                    borderTopRightRadius: tabBar.radius,
-                    borderBottomLeftRadius: 0,
-                    borderBottomRightRadius: 0,
-                    backgroundColor: colors.card,
-                    borderTopWidth: 0,
-                    elevation: 0,
-                },
-                tabBarItemStyle: {
-                    paddingVertical: tabBar.itemPaddingVertical,
-                    justifyContent: "center",
-                },
-                tabBarIconStyle: {
-                    width: tabBar.iconFrame,
-                    height: tabBar.iconSize + 4,
-                    alignItems: "center",
-                    justifyContent: "center",
-                },
-                tabBarLabelStyle: {
-                    fontSize: fontSize.caption.size,
-                    fontWeight: "500",
-                    marginTop: 2,
-                },
+            screenOptions={({ route }) => {
+                const focusedRoute = getFocusedRouteNameFromRoute(route);
+                const hideTabBar =
+                (route.name === "talk" && focusedRoute === "request") ||
+                    route.name === "chats" ||
+                    (route.name === "talk" && focusedRoute === "enjoy");
+
+                return {
+                    headerShown: false,
+                    tabBarActiveTintColor: colors.primary,
+                    tabBarInactiveTintColor: tabBar.inactiveColor,
+                    tabBarStyle: hideTabBar
+                        ? { ...baseTabBarStyle, display: "none" }
+                        : baseTabBarStyle,
+                    tabBarItemStyle: {
+                        paddingVertical: tabBar.itemPaddingVertical,
+                        justifyContent: "center",
+                    },
+                    tabBarIconStyle: {
+                        width: tabBar.iconFrame,
+                        height: tabBar.iconSize + 4,
+                        alignItems: "center",
+                        justifyContent: "center",
+                    },
+                    tabBarLabelStyle: {
+                        fontSize: fontSize.caption.size,
+                        fontWeight: "500",
+                        marginTop: 2,
+                    },
+                };
             }}
         >
             {tabs.map((tab) => (

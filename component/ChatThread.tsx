@@ -1,5 +1,5 @@
-import React, { memo, useCallback, useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, View, type StyleProp, type ViewStyle } from "react-native";
+import React, { memo, useCallback, useEffect, useRef, useState } from "react";
+import { FlatList, Keyboard, KeyboardAvoidingView, Platform, View, type StyleProp, type ViewStyle } from "react-native";
 import {
     ChatComposer,
     ChatHeader,
@@ -50,6 +50,7 @@ const ChatThread = ({
     style,
 }: ChatThreadProps) => {
     const [draft, setDraft] = useState("");
+    const [androidKeyboardHeight, setAndroidKeyboardHeight] = useState(0);
     const listRef = useRef<FlatList<ChatMessage>>(null);
 
     const send = useCallback(() => {
@@ -72,11 +73,29 @@ const ChatThread = ({
         onWhisperDismiss?.();
     }, [whisper, onWhisperDismiss]);
 
+    useEffect(() => {
+        const showSub = Keyboard.addListener("keyboardDidShow", (e) => {
+            if (Platform.OS === "android") {
+                setAndroidKeyboardHeight(e.endCoordinates.height);
+            }
+            listRef.current?.scrollToEnd({ animated: true });
+        });
+        const hideSub = Keyboard.addListener("keyboardDidHide", () => {
+            if (Platform.OS === "android") {
+                setAndroidKeyboardHeight(0);
+            }
+        });
+        return () => {
+            showSub.remove();
+            hideSub.remove();
+        };
+    }, []);
+
     return (
         <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : undefined}
             className={`flex-1 bg-background ${className}`}
-            style={style}
+            style={[{ paddingBottom: androidKeyboardHeight }, style]}
         >
             <ChatHeader
                 partnerName={partnerName}
@@ -116,9 +135,7 @@ const ChatThread = ({
 
 export default memo(ChatThread);
 
-/* -------------------------------------------------------------------------- */
-/*  Sample data: the exact content from the design                             */
-/* -------------------------------------------------------------------------- */
+/* ---------------------------------------Sample data: the exact content from the design ----------------------------------- */
 
 export const SAMPLE_MESSAGES: ChatMessage[] = [
     {

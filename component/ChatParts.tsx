@@ -1,5 +1,6 @@
 import { glow, palette } from "@/constant/theme";
 import { LinearGradient } from "expo-linear-gradient";
+import { router } from "expo-router";
 import React, { memo } from "react";
 import {
     Pressable,
@@ -18,9 +19,7 @@ import Svg, { Circle, Path } from "react-native-svg";
  */
 const trim: TextStyle = { includeFontPadding: false, textAlignVertical: "center" };
 
-/* -------------------------------------------------------------------------- */
-/*  Types                                                                      */
-/* -------------------------------------------------------------------------- */
+/* ---------------------------------------Types ----------------------------------- */
 
 export type GradientStops = [string, string, ...string[]];
 
@@ -30,9 +29,7 @@ export interface ChatMessage {
     text: string;
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Icons                                                                      */
-/* -------------------------------------------------------------------------- */
+/* ---------------------------------------Icons ----------------------------------- */
 
 interface IconProps {
     color?: string;
@@ -63,9 +60,7 @@ export const SparkleIcon = ({ color = palette.night, size = 14 }: IconProps) => 
     </Svg>
 );
 
-/* -------------------------------------------------------------------------- */
-/*  Orb avatar                                                                 */
-/* -------------------------------------------------------------------------- */
+/* ---------------------------------------Orb avatar       ----------------------------------- */
 
 export interface ChatAvatarProps {
     colors: GradientStops;
@@ -94,9 +89,7 @@ export const ChatAvatar = memo(({ colors, size = 36 }: ChatAvatarProps) => (
 ));
 ChatAvatar.displayName = "ChatAvatar";
 
-/* -------------------------------------------------------------------------- */
 /*  Time ring: a thin ring around the partner's avatar that slowly fills       */
-/* -------------------------------------------------------------------------- */
 
 export interface TimeRingAvatarProps {
     colors: GradientStops;
@@ -134,9 +127,7 @@ export const TimeRingAvatar = memo(({ colors, progress = 0.6, size = 52 }: TimeR
 });
 TimeRingAvatar.displayName = "TimeRingAvatar";
 
-/* -------------------------------------------------------------------------- */
-/*  Header                                                                     */
-/* -------------------------------------------------------------------------- */
+/* ---------------------------------Header ----------------------------------------- */
 
 export interface ChatHeaderProps {
     partnerName: string;
@@ -198,7 +189,7 @@ export const ChatHeader = memo(
             </View>
 
             <Pressable
-                onPress={onStepAway}
+                onPress={onStepAway ?? (() => router.push("/talk/enjoy"))}
                 accessibilityRole="button"
                 accessibilityLabel={stepAwayLabel}
                 className="h-10 items-center justify-center rounded-full bg-muted px-5 active:opacity-80"
@@ -212,9 +203,7 @@ export const ChatHeader = memo(
 );
 ChatHeader.displayName = "ChatHeader";
 
-/* -------------------------------------------------------------------------- */
-/*  Message bubble                                                             */
-/* -------------------------------------------------------------------------- */
+/* ----------------------------------------Message bubble ---------------------------------- */
 
 export interface MessageBubbleProps {
     message: ChatMessage;
@@ -244,9 +233,7 @@ export const MessageBubble = memo(({ message, partnerName = "They" }: MessageBub
 });
 MessageBubble.displayName = "MessageBubble";
 
-/* -------------------------------------------------------------------------- */
 /*  Whisper card: a private suggestion from the helper. Only this person sees. */
-/* -------------------------------------------------------------------------- */
 
 export interface WhisperCardProps {
     text: string;
@@ -309,9 +296,7 @@ export const WhisperCard = memo(
 );
 WhisperCard.displayName = "WhisperCard";
 
-/* -------------------------------------------------------------------------- */
-/*  Composer                                                                   */
-/* -------------------------------------------------------------------------- */
+/* -------------------------------------Composer  ------------------------------------- */
 
 export interface ChatComposerProps {
     value: string;
@@ -331,17 +316,17 @@ export const ChatComposer = memo(
     }: ChatComposerProps) => {
         const canSend = value.trim().length > 0;
         return (
-            <View className={`h-14 flex-row items-center rounded-full bg-dusk pl-5 pr-2 ${className}`}>
+            <View className={`min-h-14 flex-row items-end rounded-3xl bg-dusk pl-5 pr-2 py-2 ${className}`}>
                 <TextInput
                     value={value}
                     onChangeText={onChangeText}
                     placeholder={placeholder}
                     placeholderTextColor="rgba(255, 247, 236, 0.6)"
                     selectionColor={palette.ember}
-                    returnKeyType="send"
-                    onSubmitEditing={canSend ? onSend : undefined}
-                    className="flex-1 text-[17px] font-sans-medium text-cream"
-                    style={{ paddingVertical: 0 }}
+                    multiline
+                    textAlignVertical="center"
+                    className="flex-1 text-[17px] leading-[22px] font-sans-medium text-cream"
+                    style={{ paddingVertical: 8, maxHeight: 110 }}
                 />
                 <Pressable
                     onPress={onSend}
