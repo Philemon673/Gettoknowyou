@@ -26,3 +26,13 @@ export default function Badge({ label = "Private" }: { label?: string }) {
     </View>
   );
 }
+
+export function Requirement({ label = "No account needed" }: { label?: string }) {
+  return (
+    <View className="shrink-0 flex-row items-center rounded-full bg-[#2E2551] px-3.5 py-1.5 border border-white/10">
+      <Text numberOfLines={1} className="text-sm font-medium text-teal-400">
+        {label}
+      </Text>
+    </View>
+  );
+}

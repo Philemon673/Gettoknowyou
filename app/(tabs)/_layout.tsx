@@ -122,6 +122,7 @@ const TabLayout = () => {
             screenOptions={({ route }) => {
                 const focusedRoute = getFocusedRouteNameFromRoute(route);
                 const hideTabBar =
+                (route.name === "game" && focusedRoute === "index") ||
                  (route.name === "talk" && focusedRoute === "response") ||
                 (route.name === "talk" && focusedRoute === "request") ||
                     route.name === "chats" ||
@@ -165,6 +166,7 @@ const TabLayout = () => {
                 />
             ))}
             <Tabs.Screen name="talk" options={{ href: null }} />
+            <Tabs.Screen name="game" options={{ href: null }} />
         </Tabs>
     );
 };

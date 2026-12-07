@@ -3,15 +3,16 @@ import TalkFeed, { SAMPLE_FILTERS, SAMPLE_REQUESTS } from "@/component/talkfeed"
 import { icons } from "@/constant/icons";
 import "@/global.css";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { components, fonts, fontSize } from "@/constant/theme";
 import { useRouter } from "expo-router";
 
 const StartATalk = () => {
-     const router = useRouter();
+    const router = useRouter();
+    const insets = useSafeAreaInsets();
     return (
         <SafeAreaView style={{ flex: 1 }} className="bg-background">
-            <ScrollView contentContainerClassName="pb-32">
+            <ScrollView contentContainerClassName="pb-40">
                 <View className="flex-row items-center justify-between px-5 pt-4">
                     <Image
                         source={icons.logowithtext}
@@ -34,28 +35,33 @@ const StartATalk = () => {
                         onSayHi={(item) => { }}
                     />
                 </View>
-                <Pressable
-                    onPress={() => router.push("/talk/request")}
-                    className="mr-5 mt-5 flex-row items-center justify-center gap-2 self-end rounded-full bg-primary px-6 active:opacity-85"
-                    style={{ height: components.button.height }}
-                >
-                    <Image
-                        source={icons.add}
-                        resizeMode="contain"
-                        className="h-5 w-5"
-                        style={{ tintColor: "#15122E" }}
-                    />
-                    <Text
-                        style={{
-                            fontFamily: fonts.sansSemibold,
-                            fontSize: fontSize.body.size,
-                            color: "#15122E",
-                        }}
-                    >
-                        Start a request
-                    </Text>
-                </Pressable>
             </ScrollView>
+            <Pressable
+                onPress={() => router.push("/talk/request")}
+                className="flex-row items-center justify-center gap-2 rounded-full bg-primary px-6 active:opacity-85"
+                style={{
+                    position: "absolute",
+                    right: 20,
+                    bottom: components.tabBar.height + insets.bottom + 16,
+                    height: components.button.height,
+                }}
+            >
+                <Image
+                    source={icons.add}
+                    resizeMode="contain"
+                    className="h-5 w-5"
+                    style={{ tintColor: "#15122E" }}
+                />
+                <Text
+                    style={{
+                        fontFamily: fonts.sansSemibold,
+                        fontSize: fontSize.body.size,
+                        color: "#15122E",
+                    }}
+                >
+                    Start a request
+                </Text>
+            </Pressable>
         </SafeAreaView>
 
     )

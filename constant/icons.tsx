@@ -12,6 +12,7 @@ import you from "@/assets/icons/you.svg"
 import chat from "@/assets/icons/chats.svg";
 import play from "@/assets/icons/play.svg";
 import logowithtext from "@/assets/logo-lockup-dark-bg.png"
+import logogame from "@/assets/logo-mark-transparent.png"
 
 export const icons = {
     home,
@@ -27,7 +28,8 @@ export const icons = {
     you,
     play,
     chat,
-    logowithtext
+    logowithtext,
+    logogame
 } as const;
 
 export type IconKey = keyof typeof icons;
