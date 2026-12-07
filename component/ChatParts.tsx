@@ -157,30 +157,30 @@ export const ChatHeader = memo(
         style,
     }: ChatHeaderProps) => (
         <View
-            className={`flex-row items-center justify-between gap-3 bg-dusk px-4 pb-3 ${className}`}
+            className={`flex-row items-center justify-between gap-2 bg-dusk px-3 pb-3 ${className}`}
             style={[{ paddingTop: topInset + 12 }, style]}
         >
             <Pressable
                 onPress={onBack}
                 accessibilityRole="button"
                 accessibilityLabel="Back"
-                className="size-10 items-center justify-center rounded-full bg-muted active:opacity-80"
+                className="size-10 shrink-0 items-center justify-center rounded-full bg-muted active:opacity-80"
             >
                 <ChevronLeftIcon />
             </Pressable>
 
-            <View className="flex-1 flex-row items-center justify-center gap-3">
-                <View className="flex-row items-center gap-2">
-                    <ChatAvatar colors={youColors} size={32} />
-                    <Text className="text-[14px] leading-[18px] font-sans-medium text-cream" style={trim}>
+            <View className="min-w-0 flex-1 flex-row items-center justify-center gap-2.5">
+                <View className="shrink-0 flex-row items-center gap-1.5">
+                    <ChatAvatar colors={youColors} size={28} />
+                    <Text className="text-[13px] leading-[18px] font-sans-medium text-cream" style={trim}>
                         You
                     </Text>
                 </View>
-                <View className="flex-row items-center gap-2">
-                    <TimeRingAvatar colors={partnerColors} progress={progress} />
+                <View className="min-w-0 shrink flex-row items-center gap-1.5">
+                    <TimeRingAvatar colors={partnerColors} progress={progress} size={44} />
                     <Text
                         numberOfLines={1}
-                        className="shrink text-[20px] leading-[26px] font-display text-cream"
+                        className="shrink text-[18px] leading-[24px] font-display text-cream"
                         style={trim}
                     >
                         {partnerName}
@@ -192,9 +192,13 @@ export const ChatHeader = memo(
                 onPress={onStepAway ?? (() => router.push("/talk/enjoy"))}
                 accessibilityRole="button"
                 accessibilityLabel={stepAwayLabel}
-                className="h-10 items-center justify-center rounded-full bg-muted px-5 active:opacity-80"
+                className="h-10 shrink-0 items-center justify-center rounded-full bg-muted px-3.5 active:opacity-80"
             >
-                <Text className="text-[14px] leading-[18px] font-sans-medium text-cream" style={trim}>
+                <Text
+                    numberOfLines={1}
+                    className="text-[13px] leading-[18px] font-sans-medium text-cream"
+                    style={trim}
+                >
                     {stepAwayLabel}
                 </Text>
             </Pressable>
