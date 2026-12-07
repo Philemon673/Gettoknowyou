@@ -14,6 +14,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
+import { IdeasSheet } from "./idea";
 
 /** Explicit line heights and no Android font padding, so spacing stays exact. */
 const trim: TextStyle = { includeFontPadding: false };
@@ -303,7 +304,7 @@ RequestComposer.displayName = "RequestComposer";
 const Request = () => {
     const router = useRouter();
     const [text, setText] = useState("");
-    const [, setIdeasOpen] = useState(false);
+    const [ideasOpen, setIdeasOpen] = useState(false);
     const [selectedVerification, setSelectedVerification] = useState<string | null>(null);
     const [selectedAvailability, setSelectedAvailability] = useState<string | null>(null);
 
@@ -363,6 +364,12 @@ const Request = () => {
                         </Text>
                     ) : null}
                     <Pressable
+                        onPress={() =>
+                            router.push({
+                                pathname: "/talk/response",
+                                params: { request: text.trim() },
+                            })
+                        }
                         disabled={!canSend}
                         accessibilityRole="button"
                         accessibilityState={{ disabled: !canSend }}
@@ -383,6 +390,11 @@ const Request = () => {
                     </Pressable>
                 </View>
             </ScrollView>
+            <IdeasSheet
+                visible={ideasOpen}
+                onClose={() => setIdeasOpen(false)}
+                onUse={(idea) => setText(idea)}
+            />
         </SafeAreaView>
     );
 };

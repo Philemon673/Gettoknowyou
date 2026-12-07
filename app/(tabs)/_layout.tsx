@@ -118,9 +118,11 @@ const TabLayout = () => {
 
     return (
         <Tabs
+            backBehavior="history"
             screenOptions={({ route }) => {
                 const focusedRoute = getFocusedRouteNameFromRoute(route);
                 const hideTabBar =
+                 (route.name === "talk" && focusedRoute === "response") ||
                 (route.name === "talk" && focusedRoute === "request") ||
                     route.name === "chats" ||
                     (route.name === "talk" && focusedRoute === "enjoy");
