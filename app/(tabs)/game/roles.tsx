@@ -1,4 +1,5 @@
 import { ChevronLeftIcon } from "@/component/ChatParts";
+import { fonts } from "@/constant/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -51,9 +52,22 @@ type ChipProps = {
     tone?: "orange" | "teal";
     showCheck?: boolean;
     flex?: boolean;
+    /** Full literal NativeWind class, e.g. "bg-[#1d1840]" (do not build it dynamically) */
+    bgClass?: string;
+    /** Border color when the chip is not selected */
+    idleBorder?: string;
 };
 
-const Chip = ({ label, selected, onPress, tone = "orange", showCheck, flex }: ChipProps) => {
+const Chip = ({
+    label,
+    selected,
+    onPress,
+    tone = "orange",
+    showCheck,
+    flex,
+    bgClass = "bg-background",
+    idleBorder = "transparent",
+}: ChipProps) => {
     const borderColor = tone === "teal" ? "#2ec4b6" : "#ff7a45";
     return (
         <Pressable
@@ -62,17 +76,17 @@ const Chip = ({ label, selected, onPress, tone = "orange", showCheck, flex }: Ch
             accessibilityState={{ selected }}
             accessibilityLabel={label}
             style={{
-                borderColor: selected ? borderColor : "transparent",
+                borderColor: selected ? borderColor : idleBorder,
                 borderWidth: 2,
             }}
-            className={`h-11 flex-row items-center justify-center gap-1.5 rounded-full bg-[#2a2350] px-4 active:opacity-85 ${
+            className={`h-11 flex-row items-center justify-center gap-1.5 rounded-full ${bgClass} px-4 active:opacity-85 ${
                 flex ? "flex-1" : ""
             }`}
         >
             {selected && showCheck ? (
                 <Ionicons name="checkmark" size={14} color="#2ec4b6" />
             ) : null}
-            <Text className="text-[14px] font-sans-medium text-cream">{label}</Text>
+            <Text className="text-[12px] font-sans-medium text-cream">{label}</Text>
         </Pressable>
     );
 };
@@ -118,11 +132,6 @@ const ComfortZone = () => {
         );
     };
 
-    const onDone = () => {
-        // TODO: save choices and pass the device to the next player
-        // router.push("/next-player");
-    };
-
     return (
         <SafeAreaView edges={["top"]} style={{ flex: 1 }} className="bg-[#1d1840]">
             <ScrollView
@@ -133,7 +142,7 @@ const ComfortZone = () => {
                 {/* ===== Top section (personal settings) ===== */}
                 <View className="bg-[#1d1840] px-5 pb-6">
                     {/* Header row */}
-                    <View className="flex-row items-center justify-between py-3">
+                    <View className="flex-row items-center justify-between gap-2 py-3">
                         <Pressable
                             onPress={() => router.back()}
                             accessibilityRole="button"
@@ -142,13 +151,12 @@ const ComfortZone = () => {
                         >
                             <ChevronLeftIcon size={22} />
                         </Pressable>
-                        <Text className="text-[12px] font-sans text-[#b9aee6]">Player 2 of 5</Text>
+                        {/* Title */}
+                        <Text className="text-[28px] font-display leading-[36px] text-cream">
+                            Set your comfort zone
+                        </Text>
                     </View>
 
-                    {/* Title */}
-                    <Text className="mt-2 text-[30px] font-display leading-[36px] text-cream">
-                        Set your comfort zone
-                    </Text>
                     <Text className="mt-1 text-[14px] font-sans text-[#b9aee6]">
                         Tunde, this is just for you.
                     </Text>
@@ -266,6 +274,8 @@ const ComfortZone = () => {
                                 <Chip
                                     key={label}
                                     label={label}
+                                    bgClass="bg-[#1d1840]"
+                                    idleBorder="#2a2350"
                                     selected={dares.includes(label)}
                                     onPress={() => toggleDare(label)}
                                 />
@@ -275,7 +285,7 @@ const ComfortZone = () => {
                 </View>
 
                 {/* ===== Group section (darker background) ===== */}
-                <View className="bg-[#15112b] px-5 pb-6 pt-5">
+                <View className="bg-background px-5 pb-6 pt-5">
                     <Text className="text-[12px] font-sans text-[#b9aee6]">Set once for the group</Text>
 
                     <View className="mt-4 gap-3">
@@ -310,7 +320,7 @@ const ComfortZone = () => {
                 {/* ===== Footer ===== */}
                 <View className="items-center gap-3 bg-[#15112b] px-5 pb-4 pt-2">
                     <Pressable
-                        onPress={onDone}
+                        onPress={() => router.push("/game/people")}
                         accessibilityRole="button"
                         accessibilityLabel="Done, pass it on"
                         style={{
@@ -322,7 +332,10 @@ const ComfortZone = () => {
                         }}
                         className="h-14 w-full items-center justify-center rounded-full bg-[#ff7a45] active:opacity-85"
                     >
-                        <Text className="text-[17px] font-sans-medium text-[#1a1530]">
+                        <Text
+                            className="text-[17px] text-[#1a1530]"
+                            style={{ fontFamily: fonts.sansSemibold }}
+                        >
                             Done, pass it on
                         </Text>
                     </Pressable>
