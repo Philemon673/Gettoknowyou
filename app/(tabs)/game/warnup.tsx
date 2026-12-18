@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { colors, fonts, palette } from "@/constant/theme";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { router } from "expo-router";
 
 /* ---------- Data ---------- */
 
@@ -120,6 +121,7 @@ const GameTurn = () => {
                 <View className="mt-3 flex-row items-starter justify-between">
                     <LevelPill />
                     <Pressable
+                    onPress={() => router.push("/game/end")}
                         accessibilityRole="button"
                         accessibilityLabel="Pause"
                         className="px-4 py-1 items-center  rounded-full bg-[#2a2350] active:opacity-80"

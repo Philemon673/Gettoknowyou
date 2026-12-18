@@ -13,7 +13,6 @@ import {
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
 
 // Keep the native splash screen visible until the fonts are ready
 SplashScreen.preventAutoHideAsync();
@@ -28,10 +27,6 @@ export default function RootLayout() {
     "display-bold": Fraunces_700Bold,
     "display-italic": Fraunces_400Regular_Italic,
   });
-
-  useEffect(() => {
-    if (loaded || error) SplashScreen.hideAsync();
-  }, [loaded, error]);
 
   if (!loaded && !error) return null;
 
