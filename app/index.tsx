@@ -3,6 +3,6 @@ import { router } from "expo-router";
 
 export default function Index() {
     return (
-        <AnimatedSplash onFinish={() => router.replace("/(tabs)")} />
+        <AnimatedSplash onFinish={() => router.replace("/(Auth)/sign-up")} />
     );
 }
